@@ -1,6 +1,9 @@
 from M_Dimensional import Dimensional 
 from M_Temperatura import Temperatura
 from M_Presion import Presion
+from M_Masa import Masa
+from M_Tiempo import Tiempo
+from M_Fuerza import Fuerza
 
 def menu():
     print("\nConversor para metrología")
@@ -56,18 +59,18 @@ def main():
                     print("\nPor favor, ingresa un número válido")
                     
             while True:
-                origen_T = input("\nElige la unidad: (C/F/K): ").upper()
+                origen_T = input("\nElige la unidad (C/F/K): ").upper()
                 if origen_T in ["C","F","K"]:
                         break
                 else:
-                    print("\nUnidad erronea, elige entre C, F y K")
+                    print("\nUnidad erronea, elige entre C, F o K")
             
             while True:    
                 unidad_esperadaT = input("\nElige la unidad a la que lo quieras convertir (C/F/K): ").upper()
                 if unidad_esperadaT in ["C","F","K"]:
                     break
                 else:
-                    print("\nUnidad erronea, elige entre C, F y K")
+                    print("\nUnidad erronea, elige entre C, F o K")
 
             t = Temperatura(valor,origen_T)
             try:
@@ -75,6 +78,91 @@ def main():
                 print(f"Resultado: {resultado_T}{unidad_esperadaT}")
             except ValueError as e:
                 print(f"Error: {e}")
+        
+        if opcion == "3":
+            while True:
+                try:
+                    valor = int(input("\nIngresa el valor: "))
+                    break
+                except ValueError:
+                    print("\nPor favor, ingresa un número válido")
+            
+            while True:
+                origen_F = input("\nIngresa la unidad (N, kgf, lbf): ").lower()
+                if origen_F in ["N", "kgf", "lbf"]:
+                    break
+                else:
+                    print("\nUnidad erronea, elige entre N, kgf o lbf")
+            while True:
+                unidad_esperadaF = input("\nIngresa la unidad a la que quieras convertir (N, kgf o lbf): ").lower()
+                if unidad_esperadaF in ["N", "kgf", "lbf"]:
+                    break
+                else:
+                    print("\nUnidad erronea, elige entre N, kgf o lbf")
+
+            f = Fuerza(valor, origen_F)
+            try:
+                resultado_F = f.convertir_aF(unidad_esperadaF)
+                print(f"Resultado: {resultado_F}{unidad_esperadaF}")
+            except ValueError as e:
+                print(f"Error: {e}")
+
+        if opcion == "4":
+            while True:
+                try:
+                    valor = int(input("\nIngresa el valor: "))
+                    break
+                except ValueError:
+                    print("\nPor favor, ingresa un número válido")
+
+            while True:
+                origen_M = input("\nElige la unidad (mg, g, kg, T, lb): ").lower()
+                if origen_M in ["mg","g", "kg", "T", "lb"]:
+                    break
+                else:
+                    print("\nUnidad erronea, elige entre mg, g, kg, T o lb")
+            
+            while True:
+                unidad_esperadaM = input("\nElige la unidad a la que lo quieras convertir (mg, g, kg, T, lb): ").lower()
+                if unidad_esperadaM in ["mg","g", "kg", "T", "lb"]:
+                    break
+                else:
+                    print("\nUnidad erronea, elige entre mg, g, kg, T o lb")
+
+            m = Masa(valor, origen_M)
+            try:
+                resultado_M = m.convertir_aM(unidad_esperadaM)
+                print(f"Resultado: {resultado_M}{unidad_esperadaM}")
+            except ValueError as e:
+                print(f"Error: {e}")
+
+        if opcion == "5":
+            while True:
+                try:
+                    valor = int(input("\nIngresa el valor: "))
+                    break
+                except ValueError:
+                    print("\nPor favor, ingresa un número válido")
+            
+            while True:
+                origen_TI = input("\nIngresa la unidad (s, min, h): ").lower()
+                if origen_TI in ["s", "min", "h"]:
+                    break
+                else:
+                    print("\nUnidad erronea, elige entre s, min u h")
+            while True:
+                unidad_esperadaTI = input("\nIngresa la unidad a la que quieras convertir (s, min, h): ").lower()
+                if unidad_esperadaTI in ["s", "min", "h"]:
+                    break
+                else:
+                    print("\nUnidad erronea, elige entre s, min u h")
+            ti= Tiempo(valor, origen_TI)
+            try:
+                resultado_TI = ti.convertir_aTI(unidad_esperadaTI)
+                print(f"Resultado: {resultado_TI}{unidad_esperadaTI}")
+            except ValueError as e:
+                print(f"Error: {e}")
+
 
 
         if opcion == "6":
